@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>GAURAV — Cyber Security Portfolio (3D)</title>
+  <meta name="description" content="GAURAV — Cybersecurity educator & ethical hacker. Pen testing, OSINT, malware analysis, bug bounty."/>
+  <style>
+    :root{
+      --bg:#05050a;
+      --neon:#00e0ff;
+      --accent:#7c4dff;
+      --txt:#e6eef8;
+      --muted:#9aa7bd;
+      --glass-border: rgba(255,255,255,0.05);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:
+      radial-gradient(ellipse at 10% 10%, rgba(0,224,255,0.03), transparent 8%),
+      linear-gradient(180deg,#04040a 0%,var(--bg) 50%);
+      color:var(--txt);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    header{position:fixed;left:0;right:0;top:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo-badge{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--neon),var(--accent));display:inline-grid;place-items:center;font-weight:900;color:#02141a;box-shadow:0 12px 40px rgba(0,224,255,0.06);font-size:18px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--txt);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    main{position:relative;z-index:10;min-height:100vh}
+    .wrap{max-width:1200px;margin:0 auto;padding:120px 20px 80px}
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center}
+    .eyebrow{color:var(--neon);font-weight:800;letter-spacing:.08em;margin-bottom:10px}
+    h1{font-size:44px;margin:0 0 12px;line-height:1.03}
+    p.lead{color:var(--muted);max-width:640px;margin:0 0 22px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);font-weight:800;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--neon),var(--accent));color:#02141a;border:none;box-shadow:0 12px 40px rgba(0,224,255,0.07)}
+    .card-3d{height:360px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);backdrop-filter: blur(6px);position:relative;overflow:hidden;box-shadow:0 40px 100px rgba(2,6,23,0.7)}
+    .cube-wrap{position:absolute;inset:18px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .cube-stage{width:220px;height:220px;perspective:1400px}
+    .cube{width:160px;height:160px;position:relative;transform-style:preserve-3d;animation:spin 12s linear infinite}
+    .face{position:absolute;width:160px;height:160px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#02141a;font-size:28px}
+    .f-front{background:linear-gradient(180deg,var(--neon),var(--accent));transform:translateZ(80px)}
+    .f-back{background:linear-gradient(180deg,var(--accent),#3b2b8f);transform:rotateY(180deg) translateZ(80px)}
+    .f-right{background:linear-gradient(180deg,#00bcd4,#0097a7);transform:rotateY(90deg) translateZ(80px)}
+    .f-left{background:linear-gradient(180deg,#7c4dff,#5b2bd6);transform:rotateY(-90deg) translateZ(80px)}
+    .f-top{background:linear-gradient(180deg,#80fff0,#4fd8d4);transform:rotateX(90deg) translateZ(80px)}
+    .f-bottom{background:linear-gradient(180deg,#2b1b5f,#1b1336);transform:rotateX(-90deg) translateZ(80px)}
+    @keyframes spin{from{transform:rotateX(12deg) rotateY(0deg)} to{transform:rotateX(12deg) rotateY(360deg)}}
+    .terminal{position:absolute;left:20px;right:20px;bottom:18px;background:rgba(0,0,0,0.45);padding:12px;border-radius:10px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;color:#baf7ff;font-size:13px;border:1px solid rgba(0,224,255,0.06)}
+    section{margin-top:46px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);transition:transform .28s ease, box-shadow .28s ease}
+    .service:hover{transform:translateY(-8px) rotateX(4deg);box-shadow:0 18px 40px rgba(0,0,0,0.6);border-color:rgba(0,224,255,0.08)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .proj{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.04)}
+    .contact-card{max-width:720px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:8px;color:var(--txt);outline:none}
+    input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.25)}
+    footer{margin-top:48px;color:var(--muted);padding:28px 20px;text-align:center}
+    /* particles canvas sits behind everything */
+    #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+    @media(max-width:980px){ .hero{grid-template-columns:1fr 360px} .grid-3{grid-template-columns:repeat(2,1fr)} .projects{grid-template-columns:repeat(2,1fr)} nav{display:none} }
+    @media(max-width:540px){ .hero{grid-template-columns:1fr} h1{font-size:28px} .wrap{padding:90px 14px 60px} .logo-badge{width:40px;height:40px} .cube-stage{display:none} .card-3d{height:260px} }
+    /* small helpers */
+    .chip{padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:999px;font-weight:700;color:var(--neon);border:1px solid rgba(0,224,255,0.05)}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<canvas id="particles" aria-hidden></canvas>
+
+<header>
+  <div class="brand">
+    <div class="logo-badge">GJ</div>
+    <div>
+      <div style="font-weight:900">GAURAV</div>
+      <div style="font-size:12px;color:var(--muted)">Cybersecurity Educator • Ethical Hacker</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#tools">Tools</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="home" class="hero">
+      <div>
+        <div class="eyebrow">Cyber Security Expert</div>
+        <h1>Defending the digital world. <span id="typed" style="color:var(--neon);font-weight:800"></span></h1>
+        <p class="lead">I’m <strong>GAURAV</strong>, a BCA/MCA student and cybersecurity educator focusing on penetration testing, OSINT, malware analysis and secure code review. I build tools, train teams, and run research projects to make systems safer.</p>
+        <div class="cta">
+          <button class="btn primary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools</button>
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+          <div class="chip">BCA / MCA Student</div>
+          <div style="font-size:12px;color:var(--muted)">Cyber Educator</div>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          <strong>Contact:</strong> +91 9729495964 &nbsp; • &nbsp; <strong>Email:</strong> gouravjangra782@gmail.com
+        </div>
+      </div>
+
+      <div class="card-3d" id="liveCard" aria-hidden>
+        <div class="cube-wrap">
+          <div class="cube-stage" id="cubeStage">
+            <div class="cube" id="cube">
+              <div class="face f-front">G</div>
+              <div class="face f-back">A</div>
+              <div class="face f-right">U</div>
+              <div class="face f-left">R</div>
+              <div class="face f-top">A</div>
+              <div class="face f-bottom">V</div>
+            </div>
+          </div>
+        </div>
+        <div class="terminal" id="terminal">
+          <div id="tline" style="white-space:pre-wrap"></div><span id="cursor" style="display:inline-block;width:8px;height:14px;background:var(--neon);margin-left:6px;vertical-align:middle;animation:blink 1s steps(1) infinite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h3 style="margin:0 0 10px">About Me</h3>
+      <p class="muted">I teach ethical hacking and digital safety, run labs for students using live tools, and contribute to research projects related to secure tooling and OSINT. I build practical tools and learning resources for students and professionals.</p>
+    </section>
+
+    <section id="services">
+      <h3 class="section-title">Services</h3>
+      <div class="grid-3">
+        <div class="service"><h4>Penetration Testing</h4><p class="muted">Comprehensive network & app pentests and vulnerability reporting.</p></div>
+        <div class="service"><h4>Red Team Ops</h4><p class="muted">Simulated real-world threats to improve detection & response.</p></div>
+        <div class="service"><h4>OSINT Assessments</h4><p class="muted">Assess external attack surface using open-source intelligence.</p></div>
+        <div class="service"><h4>Malware Analysis</h4><p class="muted">Deep analysis of malicious code and remediation steps.</p></div>
+        <div class="service"><h4>Secure Code Review</h4><p class="muted">Find and fix vulnerabilities in application source code.</p></div>
+        <div class="service"><h4>Training & Workshops</h4><p class="muted">Hands-on courses for students and corporate teams.</p></div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h3 class="section-title">Tools & Tech</h3>
+      <div class="grid-3">
+        <div class="service"><h4>Kali & Offensive Toolkit</h4></div>
+        <div class="service"><h4>OSINT Dashboard</h4></div>
+        <div class="service"><h4>Network & Wireless Testing</h4></div>
+        <div class="service"><h4>Web App Testing</h4></div>
+        <div class="service"><h4>Forensics & Analysis</h4></div>
+        <div class="service"><h4>Automation Scripts</h4></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h3 class="section-title">Projects</h3>
+      <div class="projects">
+        <div class="proj"><h4>CyberPen OS</h4><div style="color:var(--muted);font-size:12px">2025</div><p class="muted" style="margin-top:8px">Bootable toolkit with training labs and offline CTFs (research project).</p></div>
+        <div class="proj"><h4>Voice-Controlled Cyber Toolkit</h4><div style="color:var(--muted);font-size:12px">2024</div><p class="muted" style="margin-top:8px">Voice UI for launching defensive testing tools (education-focused).</p></div>
+        <div class="proj"><h4>OSINT Dashboard</h4><div style="color:var(--muted);font-size:12px">2022</div><p class="muted" style="margin-top:8px">Aggregates open data sources for reconnaissance (ethical use).</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3 class="section-title">Contact Me</h3>
+      <div class="contact-card">
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="field"><label class="muted">Name</label><input id="name" placeholder="Your name" required></div>
+          <div class="field"><label class="muted">Email</label><input id="email" type="email" placeholder="you@domain.com" required></div>
+          <div class="field"><label class="muted">Message</label><textarea id="message" rows="4" placeholder="Write your message..." required></textarea></div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <button class="btn primary" type="submit">Send Message</button>
+            <div id="sent" style="color:var(--neon);font-weight:800;display:none">Sent ✓</div>
+          </div>
+        </form>
+        <div style="margin-top:12px;color:var(--muted)">Or reach me: <strong>gouravjangra782@gmail.com</strong> • +91 9729495964 • Instagram: <a href="https://instagram.com/changia_1" target="_blank" rel="noopener">@changia_1</a></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>GAURAV</strong> — Cyber Security Educator & Researcher</div>
+      <div style="margin-top:8px;color:var(--muted)">Built for learning, research and ethical security work.</div>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* ---------- lightweight particles ---------- */
+(function(){
+  const c = document.getElementById('particles');
+  const ctx = c.getContext('2d');
+  let w,h,parts=[];
+  function resize(){ w=c.width=innerWidth; h=c.height=innerHeight; }
+  addEventListener('resize', resize);
+  resize();
+  function rand(a,b){return Math.random()*(b-a)+a}
+  for(let i=0;i<80;i++) parts.push({x:rand(0,w),y:rand(0,h),r:rand(0.4,1.6),vx:rand(-0.25,0.25),vy:rand(-0.12,0.12),h:rand(180,260)});
+  function frame(){ ctx.clearRect(0,0,w,h); parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0; ctx.beginPath(); ctx.fillStyle=`hsla(${p.h},90%,60%,${0.06 + p.r*0.06})`; ctx.arc(p.x,p.y,p.r*4,0,Math.PI*2); ctx.fill(); }); requestAnimationFrame(frame); } frame();
+})();
+
+/* ---------- typewriter in hero ---------- */
+(function(){
+  const phrases = ["Red Team | OSINT | Malware Analysis", "Penetration Testing • Secure Code Review", "Bug Bounty • Cyber Awareness Trainer"];
+  const el = document.getElementById('typed');
+  let i=0,j=0,back=false;
+  function tick(){
+    const current = phrases[i];
+    if(!back){ j++; el.textContent = current.slice(0,j); if(j===current.length){ back=true; setTimeout(tick,1000); return; } }
+    else { j--; el.textContent = current.slice(0,j); if(j===0){ back=false; i=(i+1)%phrases.length; } }
+    setTimeout(tick, back?40:60);
+  }
+  tick();
+})();
+
+/* ---------- terminal fake typing ---------- */
+(function(){
+  const lines = [
+    "$ sudo ./scan --quick",
+    "Initializing network scan... [████░░░░░░] 42%",
+    "Scanning hosts... 42 hosts found",
+    "Port 22: open",
+    "Port 80: open",
+    "CPE: apache httpd 2.4.51",
+    "Vuln: CVE-2023-xxxx — patched",
+    "Report: /reports/scan-2025-11-14.html",
+    "Status: Completed. No critical findings (demo)"
+  ];
+  const out = document.getElementById('tline');
+  let li=0,ch=0;
+  function typeLine(){
+    if(li>=lines.length){ out.textContent += "\\n[idle]"; return; }
+    const line = lines[li];
+    if(ch < line.length){
+      out.textContent += line.charAt(ch);
+      ch++;
+      setTimeout(typeLine, 18 + Math.random()*30);
+    } else {
+      out.textContent += "\\n";
+      li++; ch=0;
+      setTimeout(typeLine, 600);
+    }
+  }
+  typeLine();
+})();
+
+/* ---------- cube hover interaction (pauses spin & tilts) ---------- */
+(function(){
+  const cube = document.getElementById('cube');
+  const stage = document.getElementById('cubeStage');
+  let isHover=false;
+  stage.parentElement.addEventListener('mousemove', e=>{
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) - r.width/2;
+    const y = (e.clientY - r.top) - r.height/2;
+    const rx = (-y / r.height) * 18;
+    const ry = (x / r.width) * 22;
+    cube.style.transform = `rotateX(${12 + rx}deg) rotateY(${ry}deg)`;
+    cube.style.animationPlayState = 'paused';
+    isHover=true;
+  });
+  stage.parentElement.addEventListener('mouseleave', ()=>{
+    cube.style.transform = 'rotateX(12deg) rotateY(0deg)';
+    cube.style.animationPlayState = 'running';
+    isHover=false;
+  });
+})();
+
+/* ---------- 3D tilt for cards ---------- */
+document.querySelectorAll('.service, .proj, .card-3d').forEach(el=>{
+  el.addEventListener('mousemove', (e)=>{
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+    const cx = rect.width/2, cy = rect.height/2;
+    const dx = (x - cx) / cx; const dy = (y - cy) / cy;
+    el.style.transform = `perspective(800px) rotateX(${ -dy * 6 }deg) rotateY(${ dx * 8 }deg) translateZ(0)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform = '');
+});
+
+/* ---------- contact submit (simulated) ---------- */
+function submitForm(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  if(!name || !email || !msg){ alert('Please fill all fields'); return; }
+  document.getElementById('sent').style.display='block';
+  setTimeout(()=>{ document.getElementById('sent').style.display='none'; document.getElementById('contactForm').reset(); alert('Message simulated as sent (no backend).'); },1200);
+}
+
+/* ---------- smooth anchors ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', (ev)=>{
+  ev.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+</script>
+</body>
+</html>
